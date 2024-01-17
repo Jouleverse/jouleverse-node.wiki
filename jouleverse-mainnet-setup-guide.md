@@ -1,12 +1,15 @@
 # Jouleverse Mainnet 节点搭建指南
 
 版本：
+* 1.6 evan.j: 2024.1.17 补充升级节点停止docker的前置操作。增加节点包镜像。增加入网一章节，包括添加审计节点，以及检查节点包版本号等
 * 1.5 evan.j: 2024.1.15 节点包升级为rc 20240115 - 增补了11个记账节点、7个bootnode-witness节点；补全了一些操作，不需要再交叉查看测试网教程
 * 1.4 evan.j: 2024.1.3 节点包改用最新的rc 20240103; 登记表增加转入质押WJ的交易hash; 修改入网、退网流程
 * 1.3 evan.j: 2023.10.24 简化节点运行步骤；添加备份nodekey的方法
 * 1.2 evan.j 2023.10.7 use rc 20231007
 * 1.1 evan.j 2023.10.4 fix ports
 * 1.0 evan.j 2023.9.29
+
+号外：节点 @老谢 自制两份保姆级教程，一份是见证节点搭建的，一份是见证节点升级的，可在节点群中联系索取。
 
 ## PoWh激励标准
 
@@ -47,6 +50,8 @@ keystore是一种把私钥加密保存在文本文件中的技术。keystore文�
 wget https://github.com/Jouleverse/jouleverse-node/archive/refs/tags/jouleverse-node-20240115.tar.gz
 ```
 
+注：如果无法下载，可换用镜像：```wget http://bootnode.jnsdao.com/mirror/jouleverse-node-20240115.tar.gz```
+
 检查shasum： ``` shasum jouleverse-node-20240115.tar.gz ``` 
 结果应该是 
 ```
@@ -62,11 +67,16 @@ b3e551b40d39f71f8ac0ca2b44bdfb0a320d2ca5  jouleverse-node-20240115.tar.gz
 
 ## 初始化数据目录
 
-如果是第一次运行节点：
+**【警告：如果是升级节点而不是第一次搭建，请不要重新初始化数据目录！否则可能会造成节点信息变化，审计报错！】**
+
+
+如果是第一次搭建和运行节点：
 
 > 创建目录（若创建过就不需要了）：```mkdir ~/data```
 
 > 初始化mainnet数据目录：```sudo docker run -v ~/jouleverse-node-20240115:/j -v ~/data:/data -it ubuntu:20.04 /j/geth init --datadir /data/mainnet /j/genesis-mainnet.json```
+
+---
 
 如果是重做节点数据，重新运行节点，但是希望保持节点id和enode不变（方法关键在于备份nodekey）：
 
@@ -82,7 +92,7 @@ b3e551b40d39f71f8ac0ca2b44bdfb0a320d2ca5  jouleverse-node-20240115.tar.gz
 
 ---
 
-【注意：见证节点可跳过这一节】
+**【注意：见证节点可跳过这一节】**
 
 如果要启动记账节点，则还需要创建mainnet.keystore和password-mainnet.txt两个文件：（见证节点不需要）
 
@@ -122,9 +132,12 @@ keystore文件粘贴和创建方法： ``` cat > ~/data/mainnet.keystore ``` 粘
 
 ---
 
-【注意：下面，根据你是要搭建见证节点还是记账节点，在“选项一”和“选项二”两个里面选一个即可！】
+**【注意：下面，根据你是要搭建见证节点还是记账节点，在“选项一”和“选项二”两个里面选一个即可！】**
 
 ## 选项一：启动见证节点
+
+**【注意：如果是升级节点，那么要先执行命令，停止节点的运行：```sudo docker stop jouleverse-mainnet```】**
+
 
 一条命令清除所有已停止的容器（当遇到提示容器已存在错误时可随时执行）：```sudo docker container prune```
 
@@ -145,18 +158,12 @@ INFO [09-28|12:52:50.256] Imported new chain segment               blocks=2048 t
 
 日志不断产生，持续同步区块，则说明节点正常运行了！（随时按 Ctrl + C 退出查看日志 —— 不会中止节点运行）
 
-进入后台运行节点的控制台（需要时使用）：```sudo docker exec -it jouleverse-mainnet /j/geth attach /data/mainnet/geth.ipc```
-
-### 见证节点入网流程：
-
-1. 搭建节点并运行，查看日志，等待半小时到一小时，区块同步到最新高度
-2. 将上面节点运行日志截图，发到节点预备群，请大家帮忙审查，确认运行无误后，填写节点信息登记表：https://docs.qq.com/form/page/DTEp2cEdsa0lTelB0
-3. 填表完成后，在节点预备群提请审计节点将你的见证节点加入审计列表
-4. 审计通过后，申请加入jouleverse core（核心贡献者组）
-
-恭喜成功入网！
+待半小时到一小时后，区块链同步完成，追上最新区块高度。查看运行日志，并截图【节点运行日志截图】。
 
 ## 选项二：启动记账节点
+
+**【注意：如果是升级节点，那么要先执行命令，停止节点的运行：```sudo docker stop jouleverse-mainnet```】**
+
 
 一条命令清除所有已停止的容器（当遇到提示容器已存在错误时可随时执行）：```sudo docker container prune```
 
@@ -176,23 +183,80 @@ WARN [09-28|12:52:18.033] Block sealing failed                     err="unauthor
 
 日志不断产生，持续同步区块，则说明节点正常运行了！（随时按 Ctrl + C 退出查看日志 —— 不会中止节点运行）
 
-进入后台运行节点的控制台（需要时使用）：```sudo docker exec -it jouleverse-mainnet /j/geth attach /data/mainnet/geth.ipc```
+待半小时到一小时后，区块链同步完成，追上最新区块高度。查看运行日志，并截图【节点运行日志截图】。
+
+## 审计和入网
+
+接下来还要建立一下到审计节点（自2024.1.16起由节点 @Jeff 进行审计）的连接：
+
+进入后台运行节点的geth console控制台（需要时使用）：```sudo docker exec -it jouleverse-mainnet /j/geth attach /data/mainnet/geth.ipc```
+
+在geth console执行下述命令：```admin.addPeer('enode://f3e4e524d89b4cdb9ee390d9485cee4d6a5e9a260f5673cab118505cc3e69fe8365bc00434222d27fe4082ca798b13ad8e7e139d1315f635fd0e46dbe96fa809@bootnode-jeff.jnsdao.com:30311')```
+
+添加后，稍等片刻，执行下述命令，确认已经和审计节点建立了连接：```admin.peers.filter(n => n.id == '36d1c18a197fea99e9b55b111b03ab03866367838b3017ae91984e0648e3f677')``` 
+应该能够看到正确的审计节点的连接信息，类似于：
+```
+[{
+    caps: ["eth/66", "eth/67"],
+    enode: "enode://f3e4e524d89b4cdb9ee390d9485cee4d6a5e9a260f5673cab118505cc3e69fe8365bc00434222d27fe4082ca798b13ad8e7e139d1315f635fd0e46dbe96fa809@43.136.53.164:30311",
+    id: "36d1c18a197fea99e9b55b111b03ab03866367838b3017ae91984e0648e3f677",
+    name: "Geth/v1.11.3-jouleverse-5d8dcb81-20230926/linux-amd64/go1.16.2",
+    network: {
+      inbound: false,
+      localAddress: "172.17.0.2:35036",
+      remoteAddress: "43.136.53.164:30311",
+      static: true,
+      trusted: false
+    },
+    protocols: {
+      eth: {
+        difficulty: 5379019,
+        head: "0x702d6211fc6a2a277fbc16a3890f5881bb5bc6ef145867e535cbeacc61febcb3",
+        version: 67
+      }
+    }
+}]
+```
+把该命令的执行结果截图【审计节点连接截图】。
+
+...
+
+最后，确认一下当前docker运行的节点包版本：
+
+在Linux命令提示符下，执行命令：```sudo docker inspect jouleverse-mainnet | grep -i source```
+
+应该看到如下结果：
+```
+        "Source": "/home/evan/jouleverse-node-20240115",
+        "Source": "/home/evan/data",
+```
+
+截图【节点包版本截图】。
+
+### 见证节点入网流程：
+
+1. 搭建节点并运行，查看日志，等待半小时到一小时，区块同步到最新高度
+2. 将上面的三张截图【节点运行日志截图】【审计节点连接截图】【节点包版本截图】，发到节点预备群，请大家帮忙审查，确认运行无误后，填写节点信息登记表：https://docs.qq.com/form/page/DTEp2cEdsa0lTelB0
+3. 填表完成后，在节点预备群提请审计节点将你的见证节点加入审计列表
+4. 审计通过后，申请加入jouleverse core（核心贡献者组）
+
+恭喜成功入网！
 
 ### 记账节点入网和退网流程【必读】：
 
 1. 搭建节点并运行，查看日志，等待半小时到一小时，区块同步到最新高度
-2. 将上面节点运行日志截图，发到节点预备群，请大家帮忙审查，确认运行无误
+2. 将上面三张截图【节点运行日志截图】【审计节点连接截图】【节点包版本截图】，发到节点预备群，请大家帮忙审查，确认运行无误
 3. 向节点PoS质押合约（0xDb11694Ed05Db4a6230BDFd0914094FE7CE73646 ）转入100万WJ，并记录下转账的tx hash
 4. 填写节点信息登记表：https://docs.qq.com/form/page/DTEp2cEdsa0lTelB0
 5. 填表完成后，在节点预备群提请审计节点将你的记账预备节点（miner*）加入审计列表
 6. 审计通过后，在节点预备群发出你的节点信息（IP, 签块地址），请其他记账节点审议和投票
-7. 投票通过后，检查“三件套”（1- 上面的节点运行日志截图，即docker logs；2- geth控制台的clique.status()；3- geth控制台的clique.getSnapshot() ），并一一截图发到节点预备群，请大家帮助审查，确认出块无误
+7. 投票通过后，检查新“三件套”（1- 节点运行日志截图，即docker logs jouleverse-mainnet；2- geth控制台的clique.status()；3- geth控制台的clique.getSnapshot() ），并一一截图发到节点预备群，请大家帮助审查，确认出块无误
 8. 确认正常记账后，请审计节点把你节点从预备记账（miner*）变更为正式记账（miner）
 9. 一切完成后，申请加入jouleverse core（核心贡献者组）
 
 恭喜成功入网！
 
----
+...
 
 退网流程：
 
