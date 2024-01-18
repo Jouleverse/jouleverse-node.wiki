@@ -1,7 +1,13 @@
 # 本文档适用于机器上有备份与云文档登记或节点信息一致信息的nodekey文件，但当前运行nodekey与云文档不相符的情况
 
 # cat等于查看，cat nodekey的内容时，显示的内容一定要保密
+示例：
 
+cat /home/lighthouse/data/mainnet.old/geth/nodekey
+
+9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyroot@VM-8-2-ubuntu:/home/lighthouse#，9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyy一定要保密
+
+# 正文
 
 1、查看当前节点信息：
 
@@ -31,19 +37,19 @@ root@VM-8-2-ubuntu:/home/lighthouse#```find / -name "nodekey" 2>/dev/null```
 
 root@VM-8-2-ubuntu:/home/lighthouse#```cat /home/lighthouse/data/nodekey```
 
-2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxab4root@VM-8-2-ubuntu:/home/lighthouse# 
+3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxttttroot@VM-8-2-ubuntu:/home/lighthouse# 
 
 root@VM-8-2-ubuntu:/home/lighthouse#```cat /home/lighthouse/data/mainnet/geth/nodekey```   //当前节点nodekey文件路径
 
-2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx9ab4root@VM-8-2-ubuntu:/home/lighthouse#    //当前节点nodekey文件内容
+3xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxttttroot@VM-8-2-ubuntu:/home/lighthouse#    //当前节点nodekey文件内容
 
 root@VM-8-2-ubuntu:/home/lighthouse#```cat /home/lighthouse/data/mainnet.old/mainnet/geth/nodekey```
 
-7xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxe0dbroot@VM-8-2-ubuntu:/home/lighthouse# 
+9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyroot@VM-8-2-ubuntu:/home/lighthouse# 
 
 root@VM-8-2-ubuntu:/home/lighthouse#```cat /home/lighthouse/data/mainnet.old/geth/nodekey```   //先前节点nodekey文件路径
 
-7xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxe0dbroot@VM-8-2-ubuntu:/home/lighthouse#    //先前节点nodekey文件内容
+9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyroot@VM-8-2-ubuntu:/home/lighthouse#    //先前节点nodekey文件内容
 
 5、复制先前nodekey文件到当前节点文件夹，示例：
 
@@ -53,7 +59,7 @@ root@VM-8-2-ubuntu:/home/lighthouse# ```cp /home/lighthouse/data/mainnet.old/get
 
 root@VM-8-2-ubuntu:/home/lighthouse#```cat /home/lighthouse/data/mainnet/geth/nodekey```
 
-7xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxe0dbroot@VM-8-2-ubuntu:/home/lighthouse#
+9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyroot@VM-8-2-ubuntu:/home/lighthouse#
 
 7、查看当前节点信息
 
