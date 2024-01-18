@@ -5,7 +5,7 @@
 
 cat /home/lighthouse/data/mainnet.old/geth/nodekey
 
-9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyroot@VM-8-2-ubuntu:/home/lighthouse#，9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyy一定要保密
+9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyroot@VM-8-2-ubuntu:/home/lighthouse#，其中9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyy一定要保密
 
 # 正文
 
