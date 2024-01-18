@@ -1,13 +1,13 @@
-# 本文档适用于机器上有备份与云文档登记或节点信息一致信息的nodekey文件，但当前运行nodekey与云文档不相符的情况
+# 一、本文档适用于机器上有备份与云文档登记或节点信息一致信息的nodekey文件，但当前运行nodekey与云文档不相符的情况
 
-# cat等于查看，cat nodekey的内容时，显示的内容一定要保密
+# 二、cat是查看命令，cat nodekey的内容时，显示的内容一定要保密
 示例：
 
 root@VM-8-2-ubuntu:/home/lighthouse#cat /home/lighthouse/data/mainnet.old/geth/nodekey
 
 9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyroot@VM-8-2-ubuntu:/home/lighthouse#，其中9xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyy一定要保密
 
-# 正文
+# 三、正文
 
 1、查看当前节点信息：
 
