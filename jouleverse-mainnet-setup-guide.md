@@ -1,3 +1,9 @@
+# 注意
+
+本文档最新版本已迁移至Jouleverse知识库，请点击查看：https://how.jouleverse.com/#!network/mainnet-setup-guide.md
+
+---
+⚠️以下废弃⚠️
 # Jouleverse Mainnet 节点搭建指南
 
 版本：
